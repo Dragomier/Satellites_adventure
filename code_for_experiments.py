@@ -139,6 +139,37 @@ def get_cities(how):
         grid_points[f"Random point"] = location
     return grid_points
 
+def get_cities_regular(how, n_points,grdi_size,seed):
+
+    grid_points = {}
+
+    if how == "grid":
+        latitudes = np.linspace(49.2992, 54.3520, grdi_size)
+        longitudes = np.linspace(15.5062, 22.5684, grdi_size)
+
+        for i, lat in enumerate(latitudes):
+            for j, lon in enumerate(longitudes):
+                point_number = i * 4 + j + 1
+
+                grid_points[f"Point_{point_number}"] = EarthLocation(
+                    lat=lat * u.deg,
+                    lon=lon * u.deg,
+                    height=0 * u.m
+                )
+    elif how == "rand":
+        rng = np.random.deafult_rng(seed)
+        lat = rng.uniform(49.2992, 54.3520,n_points)
+        lon = rng.uniform(15.5062, 22.5684,n_points)
+        for i (lat,lon) in enumerate(zip(latitudes,longitudes)):
+            grid_points[f"Random_{i+1}"] = EarthLocation(
+                lat=lat * u.deg,
+                lon=lon * u.deg,
+                height=0 * u.m
+            )
+
+    return grid_points
+
+
 def do_experiments(p, F):
 
     # --------------------------------------------------------------------------
